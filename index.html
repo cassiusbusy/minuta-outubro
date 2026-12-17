@@ -22,7 +22,7 @@
 <div class="page">
   <header class="topo">
     <span class="selo">Ferramenta da Comissão · Câmara Municipal de Curitiba</span>
-    <p class="eyebrow">Revisão do Plano Diretor · Substitutivo Geral nº 080 (CMC, 09/12/2026)</p>
+    <p class="eyebrow">Revisão do Plano Diretor · Lei nº 16.880/2026 – Plano Diretor de Curitiba</p>
     <h1>Consulta à Minuta do Plano Diretor</h1>
     <p class="subtitulo" id="subtitulo">Encontre todos os artigos da nova minuta que tratam de um tema ou de uma expressão. A busca percorre o texto integral dos artigos, parágrafos, incisos e alíneas.</p>
   </header>
@@ -33,7 +33,7 @@
     <button type="button" data-aba="busca">Buscar na minuta</button>
     <a href="grafo.html" id="link-grafo">Grafo de impactos</a>
     <a href="comparativo.html">Comparativo visual</a>
-    <a href="substitutivo.html">Minuta × Substitutivo</a>
+    <a href="substitutivo.html">Minuta × Lei 16.880/2026</a>
     <button type="button" data-aba="pergunte">Pergunte usando I.A.</button>
   </nav>
 
@@ -124,7 +124,7 @@
       <div id="status-pergunta" hidden style="display:flex;gap:10px;align-items:center;color:var(--ink-soft)"><div class="spinner"></div><span>Lendo os 359 artigos e analisando. Pode levar até um minuto…</span></div>
     </section>
     <section class="card aviso" id="aviso-ia" hidden>
-      <p>Esta função entra no ar quando o substitutivo nº 080 for carregado na base de busca semântica. Enquanto isso, use a aba <button class="link" type="button" data-ir="busca">Buscar na minuta</button>, que já cobre o texto integral.</p>
+      <p>Esta função entra no ar quando a Lei nº 16.880/2026 for carregada na base de busca semântica. Enquanto isso, use a aba <button class="link" type="button" data-ir="busca">Buscar na minuta</button>, que já cobre o texto integral.</p>
     </section>
     <section class="card" id="resposta-ia" hidden>
       <p class="dica" id="resposta-pergunta"></p>
@@ -205,7 +205,7 @@
     $('link-grafo').href = B.urlDe(estado, 'grafo.html');
     if (!estado.q && !estado.comandos.size) {
       ultimo = null; $('card-resumo').hidden = true; $('card-gloss').hidden = true;
-      $('lista').innerHTML = `<div class="card vazio">Digite um termo ou expressão. O substitutivo nº 080 tem ${B.artigos.length} artigos em ${titulos.length} títulos.</div>`;
+      $('lista').innerHTML = `<div class="card vazio">Digite um termo ou expressão. A Lei nº 16.880/2026 tem ${B.artigos.length} artigos em ${titulos.length} títulos.</div>`;
       $('mais-wrap').hidden = true; return;
     }
     ultimo = B.buscar(estado); mostrando = PAGINA;
@@ -321,7 +321,7 @@
     const csv = '﻿' + linhas.map((l) => l.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'substitutivo080_busca_' + (estado.q || [...estado.comandos].join('-')).replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 40) + '.csv';
+    a.download = 'lei16880_busca_' + (estado.q || [...estado.comandos].join('-')).replace(/[^\p{L}\p{N}]+/gu, '_').slice(0, 40) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
   });
 

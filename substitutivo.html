@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Minuta × Substitutivo · Artigo por artigo</title>
+<title>Minuta × Lei 16.880/2026 · Artigo por artigo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@
   <header class="topo">
     <span class="selo">Ferramenta da Comissão · Câmara Municipal de Curitiba</span>
     <p class="eyebrow">Revisão do Plano Diretor · Proposição nº 005.00285.2026</p>
-    <h1>Minuta × Substitutivo</h1>
+    <h1>Minuta × Lei 16.880/2026</h1>
     <p class="subtitulo" id="subtitulo"></p>
   </header>
 
@@ -80,7 +80,7 @@
     <a href="index.html#busca">Buscar na minuta</a>
     <a href="grafo.html">Grafo de impactos</a>
     <a href="comparativo.html">Comparativo visual</a>
-    <a href="substitutivo.html" class="ativa" aria-current="page">Minuta × Substitutivo</a>
+    <a href="substitutivo.html" class="ativa" aria-current="page">Minuta × Lei 16.880/2026</a>
     <a href="index.html#pergunte">Pergunte usando I.A.</a>
   </nav>
 
@@ -96,14 +96,14 @@
       <span class="rotulo">Buscar em</span>
       <span class="grupo">
         <input type="radio" name="onde" id="onde-tudo" value="tudo" checked><label for="onde-tudo">Tudo</label>
-        <input type="radio" name="onde" id="onde-ins" value="ins"><label for="onde-ins">Só no que o substitutivo incluiu</label>
-        <input type="radio" name="onde" id="onde-del" value="del"><label for="onde-del">Só no que o substitutivo retirou</label>
+        <input type="radio" name="onde" id="onde-ins" value="ins"><label for="onde-ins">Só no que a Lei incluiu</label>
+        <input type="radio" name="onde" id="onde-del" value="del"><label for="onde-del">Só no que a Lei retirou</label>
       </span>
     </div>
     <div class="chips" id="chips"></div>
     <div class="filtros">
       <div><label for="f-titulo">Título</label><select id="f-titulo"><option value="">Todos os títulos</option></select></div>
-      <div><label for="ordem">Ordenar por</label><select id="ordem"><option value="lei">Ordem do substitutivo</option><option value="mudanca">Maior mudança primeiro</option></select></div>
+      <div><label for="ordem">Ordenar por</label><select id="ordem"><option value="lei">Ordem da Lei</option><option value="mudanca">Maior mudança primeiro</option></select></div>
       <div><label for="f-num">Numeração</label><select id="f-num"><option value="">Todos</option><option value="renum">Só os renumerados</option><option value="mesmo">Só os que mantiveram o número</option><option value="lugar">Só os que mudaram de capítulo ou seção</option></select></div>
     </div>
     <div class="art-acoes" style="justify-content:flex-end">
@@ -111,7 +111,7 @@
       <span class="seg" id="vista-padrao" role="group" aria-label="Como mostrar o texto">
         <button type="button" data-v="diff" aria-pressed="true">Com as mudanças marcadas</button>
         <button type="button" data-v="lado" aria-pressed="false">Lado a lado</button>
-        <button type="button" data-v="novo" aria-pressed="false">Só o substitutivo</button>
+        <button type="button" data-v="novo" aria-pressed="false">Só o texto da Lei</button>
       </span>
     </div>
   </section>
@@ -126,8 +126,8 @@
       <section class="card suave">
         <h2>Como ler</h2>
         <div class="legenda4" id="legenda"></div>
-        <div class="legenda-diff" style="margin-top:8px"><span><del>texto da minuta retirado</del></span><span><ins>texto incluído pelo substitutivo</ins></span></div>
-        <p class="dica">“% mantido” é a parte das palavras do artigo da minuta que continua no substitutivo. Os pares de artigos foram encontrados pela semelhança dos textos, não pelo número, porque a numeração mudou a partir do art. 115.</p>
+        <div class="legenda-diff" style="margin-top:8px"><span><del>texto da minuta retirado</del></span><span><ins>texto incluído pela Lei</ins></span></div>
+        <p class="dica">“% mantido” é a parte das palavras do artigo da minuta que continua na Lei. Os pares de artigos foram encontrados pela semelhança dos textos, não pelo número, porque a numeração mudou a partir do art. 115.</p>
       </section>
     </aside>
     <main style="display:flex;flex-direction:column;gap:10px;min-width:0">
@@ -157,8 +157,8 @@
     Moderada: 'entre 40% e 80% do texto continua.',
     Leve: '80% ou mais do texto continua, com palavras ou trechos incluídos ou retirados.',
     Forma: 'só mudou pontuação ou número (por exemplo, “;” virou “,” ou uma remissão foi atualizada).',
-    Novo: 'artigo do substitutivo sem correspondente na minuta.',
-    Retirado: 'artigo da minuta que o substitutivo não traz.',
+    Novo: 'artigo da Lei sem correspondente na minuta.',
+    Retirado: 'artigo da minuta que a Lei não traz.',
     Igual: 'texto idêntico ao da minuta, mesmo que com outro número.',
   };
 
@@ -183,13 +183,13 @@
   const cnt = (f) => TODOS.filter(f).length;
   const alterados = L.filter((a) => ['Profunda', 'Moderada', 'Leve', 'Forma'].includes(a.sit)).length;
 
-  $('subtitulo').innerHTML = `Os ${M.subst.total} artigos do <b>${esc(M.subst.nome)} ${esc(M.subst.versao)}</b> comparados, um a um, com os ${M.base.total} artigos da <b>${esc(M.base.nome)} ${esc(M.base.versao)}</b>. Para cada artigo: o que entrou, o que saiu, quanto do texto foi mantido e se ele mudou de número ou de lugar.`;
+  $('subtitulo').innerHTML = `Os ${M.subst.total} artigos da <b>${esc(M.subst.nome)} – ${esc(M.subst.versao)}</b> comparados, um a um, com os ${M.base.total} artigos da <b>${esc(M.base.nome)} ${esc(M.base.versao)}</b>. Para cada artigo: o que entrou, o que saiu, quanto do texto foi mantido e se ele mudou de número ou de lugar.`;
   $('versoes').innerHTML = `
     <div class="v base"><small>Antes</small><b>${esc(M.base.nome)}</b><span>${esc(M.base.versao)} · ${M.base.total} artigos</span></div>
     <div class="seta" aria-hidden="true">→</div>
-    <div class="v subst"><small>Depois</small><b>${esc(M.subst.nome)}</b><span>Substitutivo Geral ${esc(M.subst.versao)} · ${M.subst.total} artigos</span></div>`;
+    <div class="v subst"><small>Depois</small><b>${esc(M.subst.nome)}</b><span>${esc(M.subst.versao)} · ${M.subst.total} artigos</span></div>`;
   $('numeros').innerHTML = [
-    [M.subst.total, 'artigos no substitutivo', '', ''],
+    [M.subst.total, 'artigos na Lei', '', ''],
     [cnt((a) => a.sit === 'Igual'), 'sem mudança no texto', '', 'Igual'],
     [alterados, 'com alguma mudança', 'laranja', 'alt'],
     [cnt((a) => a.sit === 'Profunda' || a.sit === 'Moderada'), 'com mudança moderada ou profunda', 'vermelho', 'forte'],
@@ -267,7 +267,7 @@
     let h;
     if (a.tipo === 'ret') h = `<p class="texto${rec}">${marcar(esc(a.txt))}</p>`;
     else if (v === 'novo' || a.sit === 'Igual' || a.sit === 'Novo') h = `<p class="texto${rec}">${marcar(esc(a.txt))}</p>`;
-    else if (v === 'lado' && a.sit !== 'Novo') h = `<div class="lado"><div class="base"><span class="rot">Minuta · ${rotO(a.o)}</span><p class="texto${rec}">${marcar(diffHtml(a.d, 'base'))}</p></div><div class="subst"><span class="rot">Substitutivo · ${rotO(a.n)}</span><p class="texto${rec}">${marcar(diffHtml(a.d, 'subst'))}</p></div></div>`;
+    else if (v === 'lado' && a.sit !== 'Novo') h = `<div class="lado"><div class="base"><span class="rot">Minuta · ${rotO(a.o)}</span><p class="texto${rec}">${marcar(diffHtml(a.d, 'base'))}</p></div><div class="subst"><span class="rot">Lei · ${rotO(a.n)}</span><p class="texto${rec}">${marcar(diffHtml(a.d, 'subst'))}</p></div></div>`;
     else h = `<p class="texto${rec}">${marcar(diffHtml(a.d))}</p>`;
     if (longo) h += `<div><button type="button" class="btn-sec" data-abrir="${id}">${aberto ? 'Recolher' : 'Ler o artigo inteiro'}</button></div>`;
     return h;
@@ -282,11 +282,11 @@
       if (a.sit === 'Novo') cab += `<span class="era">sem correspondente na minuta</span>`;
       else cab += `<span class="era">${a.renum ? `era o <b>${rotO(a.o)}</b> na minuta` : 'mesmo número na minuta'}</span>`;
       if (a.renum) cab += `<span class="renum">renumerado ${a.n > a.o ? '+' : ''}${a.n - a.o}</span>`;
-      if (a.sit !== 'Novo' && a.sit !== 'Igual') cab += `<span class="mantido" title="Parte do texto da minuta que continua no substitutivo"><i style="--p:${a.p}%"></i>${a.p}% mantido</span>`;
+      if (a.sit !== 'Novo' && a.sit !== 'Igual') cab += `<span class="mantido" title="Parte do texto da minuta que continua na Lei"><i style="--p:${a.p}%"></i>${a.p}% mantido</span>`;
     }
     const lugar = a.camo ? `<div class="lugar">Mudou de lugar. Na minuta ficava em: ${a.camo.slice(1).map((c) => esc(c.split(' — ')[0]) + ' — ' + esc(cap(c.split(' — ')[1] || ''))).join(' › ') || esc(a.camo[0])}</div>` : '';
     const v = est.vistas[id] || est.vista;
-    const vistas = (a.tipo === 'novo' && !['Igual', 'Novo'].includes(a.sit)) ? `<span class="vista" role="group" aria-label="Como mostrar o texto">${[['diff', 'Mudanças marcadas'], ['lado', 'Lado a lado'], ['novo', 'Só o substitutivo']].map(([k, t]) => `<button type="button" data-vista="${k}" data-id="${id}" aria-pressed="${v === k}">${t}</button>`).join('')}</span>` : '';
+    const vistas = (a.tipo === 'novo' && !['Igual', 'Novo'].includes(a.sit)) ? `<span class="vista" role="group" aria-label="Como mostrar o texto">${[['diff', 'Mudanças marcadas'], ['lado', 'Lado a lado'], ['novo', 'Só o texto da Lei']].map(([k, t]) => `<button type="button" data-vista="${k}" data-id="${id}" aria-pressed="${v === k}">${t}</button>`).join('')}</span>` : '';
     return `<article class="art${a.tipo === 'ret' ? ' retirado' : ''}" style="--cor:${COR[a.sit]}" data-id="${id}">
       <div class="art-cab">${cab}</div>
       <div class="caminho">${cam}</div>${lugar}
@@ -366,11 +366,11 @@
   // ---------- CSV ----------
   $('bt-csv').addEventListener('click', () => {
     const f = filtrados(), q = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
-    const linhas = [['Artigo no substitutivo', 'Artigo na minuta', 'Situação', '% mantido', 'Renumerado', 'Mudou de lugar', 'Título', 'Texto retirado', 'Texto incluído', 'Texto no substitutivo'].map(q).join(';')];
+    const linhas = [['Artigo na Lei', 'Artigo na minuta', 'Situação', '% mantido', 'Renumerado', 'Mudou de lugar', 'Título', 'Texto retirado', 'Texto incluído', 'Texto na Lei'].map(q).join(';')];
     f.forEach((a) => linhas.push([a.n ?? '', a.o ?? '', NOME[a.sit], a.tipo === 'ret' || a.sit === 'Novo' ? '' : a.p, a.renum ? 'sim' : '', a.camo ? 'sim' : '', a.tit,
       a.d.filter((x) => x[0] === '-').map((x) => x[1]).join(' | '), a.d.filter((x) => x[0] === '+').map((x) => x[1]).join(' | '), a.tipo === 'ret' ? '' : a.txt].map(q).join(';')));
     const blob = new Blob(['﻿' + linhas.join('\n')], { type: 'text/csv;charset=utf-8' });
-    const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = 'minuta_x_substitutivo.csv'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+    const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = 'minuta_x_lei16880.csv'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
   });
 
   // ---------- URL ----------
@@ -400,7 +400,7 @@
     sincronizar();
   })();
 
-  $('rodape').textContent = `Fontes: ${M.base.arquivo} (minuta) · ${M.subst.arquivo} (substitutivo). Comparação automática palavra a palavra; serve para orientar a leitura e não substitui a análise jurídica.`;
+  $('rodape').textContent = `Fontes: ${M.base.arquivo} (minuta) · ${M.subst.arquivo} (Lei nº 16.880/2026). Comparação automática palavra a palavra; serve para orientar a leitura e não substitui a análise jurídica.`;
   atualizar();
 })();
 </script>

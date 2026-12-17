@@ -1,4 +1,4 @@
-# Consulta à Minuta do Plano Diretor (Substitutivo Geral nº 080 – CMC, 09/12/2026)
+# Consulta ao Plano Diretor de Curitiba (Lei nº 16.880/2026)
 
 Ferramenta estática para a Comissão da Câmara Municipal de Curitiba. Não precisa de servidor: funciona no GitHub Pages, na Vercel ou abrindo o `index.html` direto do computador.
 
@@ -8,7 +8,7 @@ Ferramenta estática para a Comissão da Câmara Municipal de Curitiba. Não pre
 |---|---|
 | `index.html` | Consulta: busca literal, índice, glossário e a aba "Pergunte à minuta" |
 | `grafo.html` | Grafo de impactos (rede radial com remissões) |
-| `substitutivo.html` | Minuta × Substitutivo: os 359 artigos do Substitutivo Geral nº 080 da CMC (09/12/2026) comparados com a minuta do Executivo (Rev.05 r1, out/2026) — sem mudança, só forma, mudança leve/moderada/profunda, novo, retirado; % do texto mantido, renumeração, mudança de lugar, diferenças palavra a palavra (marcadas ou lado a lado), busca, filtros e CSV. Dados: `dados/minuta_x_substitutivo.js` |
+| `substitutivo.html` | Minuta × Lei 16.880/2026: os 359 artigos da Lei nº 16.880/2026 (texto do Substitutivo Geral nº 080 da CMC, 09/12/2026) comparados com a minuta do Executivo (Rev.05 r1, out/2026) — sem mudança, só forma, mudança leve/moderada/profunda, novo, retirado; % do texto mantido, renumeração, mudança de lugar, diferenças palavra a palavra (marcadas ou lado a lado), busca, filtros e CSV. Dados: `dados/minuta_x_substitutivo.js` |
 | `artigos.html` | **Escondida nesta fase** (fora do menu; para voltar, ver comentários em `index.html`, `grafo.html`, `comparativo.html` — `MOSTRAR_ARTIGOS` — e `OCULTA` em `versoes.html`/`lei2015.html`). Artigo por artigo: os 359 artigos do substitutivo nº 080 com as duas comparações juntas — em relação à Lei nº 14.771/2015 (igual, parcialmente igual, novo, em oposição; tipo de mudança e impacto) e desde a versão da consulta pública de julho/2026 (alterado com intensidade, novo, ajuste de forma, sem alteração; diferenças palavra a palavra). Filtros combináveis, cruzamento das duas classificações, atalhos (ex.: em oposição e mudaram depois da consulta), justificativas técnicas e a lista dos artigos de 2015 sem correspondente |
 | `versoes.html`, `lei2015.html` | Antigas páginas "O que mudou" e "Lei de 2015 × nova": redirecionam para `artigos.html` levando os filtros do link; enquanto ela está escondida, levam ao `comparativo.html` |
 | `dados/lei2015_x_s080.js` | Dados da comparação com a lei de 2015 |
@@ -26,7 +26,7 @@ Ferramenta estática para a Comissão da Câmara Municipal de Curitiba. Não pre
 
 ## Versão carregada
 
-Substitutivo Geral nº 080 (CMC, 09/12/2026), 359 artigos. Em relação à Rev.09 (19/11/2026): saiu o art. 291 (restabelecimento do potencial construtivo transferido), os arts. 292 a 360 passaram a 291 a 359, e mudaram os textos dos arts. 15, 229 e 256 (mais duas correções de digitação, arts. 99 e 272). As classificações do comparativo (2015 × nova minuta), as contribuições, os vínculos com leis federais e as justificativas foram feitos sobre a Rev.05 r1 e remapeados para a numeração atual; artigos novos ou alterados levam `revisar: true` em `lei2015_x_s080.js`. O glossário (anexo da lei) tem 64 termos.
+Lei nº 16.880/2026 – Plano Diretor de Curitiba (texto do Substitutivo Geral nº 080, CMC, 09/12/2026), 359 artigos. Em relação à Rev.09 (19/11/2026): saiu o art. 291 (restabelecimento do potencial construtivo transferido), os arts. 292 a 360 passaram a 291 a 359, e mudaram os textos dos arts. 15, 229 e 256 (mais duas correções de digitação, arts. 99 e 272). As classificações do comparativo (2015 × nova minuta), as contribuições, os vínculos com leis federais e as justificativas foram feitos sobre a Rev.05 r1 e remapeados para a numeração atual; artigos novos ou alterados levam `revisar: true` em `lei2015_x_s080.js`. O glossário (anexo da lei) tem 64 termos.
 
 ## Atualizar quando sair nova revisão
 

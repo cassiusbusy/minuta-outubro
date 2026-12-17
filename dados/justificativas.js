@@ -1,5 +1,5 @@
 /* Justificativas técnicas.
-   JUSTIFICATIVAS: por artigo da nova minuta (numeração do Substitutivo Geral nº 080, CMC 09/12/2026; quem veio de outro número na Rev.05 r1 tem o campo "rev05", e na Rev.09 o campo "rev09"). JUSTIFICATIVAS_2015: por artigo da lei de 2015 que não tem correspondente na nova minuta.
+   JUSTIFICATIVAS: por artigo da nova minuta (numeração da Lei nº 16.880/2026; quem veio de outro número na Rev.05 r1 tem o campo "rev05", e na Rev.09 o campo "rev09"). JUSTIFICATIVAS_2015: por artigo da lei de 2015 que não tem correspondente na nova minuta.
    Para incluir uma nova: copie um bloco, troque o número do artigo (a chave) e preencha os campos.
    - justificativa: texto que aparece no painel (quebras de linha com \n)
    - em_2015 / na_minuta: resumo opcional da mudança
