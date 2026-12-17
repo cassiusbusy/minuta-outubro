@@ -116,9 +116,9 @@
 <div class="page wide">
   <header class="topo">
     <span class="selo">Ferramenta da Comissão · Câmara Municipal de Curitiba</span>
-    <p class="eyebrow">Revisão do Plano Diretor · Lei nº 14.771/2015 × Substitutivo Geral Rev.09 (CMC, 19/11/2026)</p>
+    <p class="eyebrow">Revisão do Plano Diretor · Lei nº 14.771/2015 × Substitutivo Geral nº 080 (CMC, 09/12/2026)</p>
     <h1>Comparativo com a lei anterior</h1>
-    <p class="subtitulo">À esquerda, os 194 artigos da lei de 2015; à direita, os 360 da nova minuta; no meio, a classificação que liga um lado ao outro. Clique numa bolinha para ver o artigo, as contribuições da população ligadas a ele e a relação com as leis federais.</p>
+    <p class="subtitulo">À esquerda, os 194 artigos da lei de 2015; à direita, os 359 da nova minuta; no meio, a classificação que liga um lado ao outro. Clique numa bolinha para ver o artigo, as contribuições da população ligadas a ele e a relação com as leis federais.</p>
   </header>
 
   <nav class="abas" aria-label="Seções da ferramenta">
@@ -164,11 +164,11 @@
 
 <dialog id="dlg"><div class="d-corpo"><div class="d-cab"><h3 id="dlg-tit"></h3><button class="btn-sec" type="button" id="dlg-x">Fechar</button></div><div id="dlg-corpo"></div></div></dialog>
 
-<script src="dados/lei2015_x_rev09.js?v=20261123"></script>
-<script src="dados/comparativo_vis.js?v=20261123"></script>
-<script src="dados/contribuicoes_vis.js?v=20261123"></script>
-<script src="dados/justificativas.js?v=20261123"></script>
-<script src="dados/consulta_vis.js?v=20261123"></script>
+<script src="dados/lei2015_x_s080.js?v=20261217"></script>
+<script src="dados/comparativo_vis.js?v=20261217"></script>
+<script src="dados/contribuicoes_vis.js?v=20261217"></script>
+<script src="dados/justificativas.js?v=20261217"></script>
+<script src="dados/consulta_vis.js?v=20261217"></script>
 <script>
 (() => {
   const D = window.LEI2015, VIS = window.VIS, CTB = window.CTB || { contrib: [], links: {} };
@@ -384,7 +384,7 @@
     if (!nv.length && !an.length) h += '<p class="vazio-p" style="margin-top:10px">Nada encontrado. Tente outra palavra ou só o começo dela (ex.: “outorg”).</p>';
     const item = (l, n) => {
       const a = (l === 'n' ? N : A).get(n), onde = r[l].get(n), cor = corSit(l === 'n' ? a.sit : a._ss[0]);
-      const fonte = onde.includes('texto') ? a.texto : onde.includes('nota da comparação') ? a.nota : onde.includes('justificativa técnica') ? J[n].justificativa : a.texto;
+      const fonte = onde.includes('texto') ? a.texto : onde.includes('nota da comparação') ? a.nota : onde.includes('justificativa técnica') ? (l === 'n' ? J : J15)[n].justificativa : a.texto;
       return `<button data-ir="${l}${n}" style="--c:${cor}"><b>${rot(n)}</b> <span class="onde">· ${esc(a.sit)} · encontrado em: ${esc(onde.join(', '))}</span><br>${trecho(fonte)}</button>`;
     };
     if (nv.length) h += `<div class="p-sec"><h3>Nova minuta (${nv.length})</h3><div class="res-lista">${nv.map((n) => item('n', n)).join('')}</div></div>`;
